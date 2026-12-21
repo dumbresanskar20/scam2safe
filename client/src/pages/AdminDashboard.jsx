@@ -1,7 +1,7 @@
 // AdminDashboard.jsx
 import { useState, useEffect, useCallback, useRef } from "react";
 
-const API = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "" : "http://localhost:5000");
+import { API_BASE as API } from "../apiBase";
 
 function authHeaders(token) {
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };

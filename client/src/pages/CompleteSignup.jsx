@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { startRegistration } from "@simplewebauthn/browser";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:5000";
+import { API_BASE } from "../apiBase";
 
 const POSITIONS  = ["A", "B", "C", "D", "E"];
 const SENTENCES_CACHE_KEY = "s2s_sentences";

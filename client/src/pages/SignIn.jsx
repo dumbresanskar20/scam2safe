@@ -1,10 +1,10 @@
 import { useState, useRef } from "react";
 import axios from "axios";
 
-const API = "https://api.scam2safe.com";
+import { API_BASE as API } from "../apiBase";
 
 /* ── Asset map (same as Auth.jsx) ─────────────────────────── */
-const _glob = import.meta.glob("../assets/nouns/*.png", { eager: true, as: "url" });
+const _glob = import.meta.glob("../assets/nouns/*.png", { eager: true, query: "?url", import: "default" });
 const _fileMap = {};
 for (const [path, url] of Object.entries(_glob)) {
   const stem = path.split("/").pop().replace(/\.png$/i, "").toLowerCase();
