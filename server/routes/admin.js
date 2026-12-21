@@ -70,6 +70,8 @@ const transporter = nodemailer.createTransport({
     /* ── POST /api/admin/register-first ────────────────────────── */
     router.post("/register-first", async (req, res) => {
     try {
+        if (!process.env.ADMIN_SETUP_SECRET)
+        return res.status(403).json({ success: false, error: "Admin registration is disabled." });
         const existingCount = await AdminUser.countDocuments();
         if (existingCount > 0)
         return res.status(403).json({ success: false, error: "Admin already exists." });

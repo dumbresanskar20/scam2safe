@@ -587,7 +587,7 @@ router.post("/regenerate-api-key", verifyUserToken, (_req, res) => {
 router.post("/admin-login", async (req, res) => {
   const { email, password } = req.body;
 
-  if (!process.env.ADMIN_EMAILS.split(",").includes(email)) {
+  if (!process.env.ADMIN_PASSWORD || !process.env.ADMIN_EMAILS?.split(",").includes(email)) {
     return res.status(403).json({ success: false, error: "Not admin" });
   }
 

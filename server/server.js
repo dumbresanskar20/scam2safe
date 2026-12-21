@@ -15,6 +15,11 @@ import numberTransactionRouter from './routes/numberTransaction.js';
 dotenv.config();
 
 import helmet from "helmet";
+import mongoose from "mongoose";
+
+if (!process.env.JWT_SECRET || !process.env.MONGO_URI) {
+  throw new Error("Set JWT_SECRET and MONGO_URI before starting the API.");
+}
 
 const app = express();
 app.use(helmet());
@@ -23,7 +28,8 @@ app.use(helmet());
 // ── Middleware ────────────────────────────────────────────────
 app.use(cors({
   origin: [
-    "http://localhost:5173",
+    ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5173"]),
+    ...(process.env.FRONTEND_URL ? [new URL(process.env.FRONTEND_URL).origin] : []),
     "https://scam2safe.com",
     "https://magenta-dragonfly-533205.hostingersite.com",
     "https://chocolate-guanaco-675288.hostingersite.com",
@@ -47,7 +53,10 @@ app.use("/api/sdk/numbers", numberTransactionRouter);
 //app.use("/api/webauthn", webauthnRoutes);
 
 // ── Health check ─────────────────────────────────────────────
-app.get("/health", (_req, res) => res.json({ status: "ok" }));
+app.get(["/", "/health"], (_req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? "ok" : "unavailable" });
+});
 
 // ── Start ────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;

@@ -5,7 +5,7 @@ const connectDB = async () => {
 
     console.log("MongoDB Connected");
   } catch (error) {
-    console.log(error);
+    console.error("MongoDB connection failed:", error.name, error.code || "Check database access and configuration");
     process.exit(1);
   }
 };
