@@ -41,6 +41,15 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// The word lists are bundled with the service and are available during reconnects.
+app.use("/api", (req, res, next) => {
+  if (mongoose.connection.readyState === 1) return next();
+  if (req.method === "GET" && ["/auth/words", "/auth/test"].includes(req.path)) return next();
+  res.set("Retry-After", "30").status(503).json({
+    success: false, error: "Database temporarily unavailable. Please try again in 30 seconds."
+  });
+});
+
 // ── Routes ───────────────────────────────────────────────────
 app.use("/api/auth", authRouter);
 app.use("/api/admin", adminRoutes);
@@ -61,7 +70,7 @@ app.get(["/", "/health"], (_req, res) => {
 // ── Start ────────────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
 
-await connectDB();
+void connectDB();
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
