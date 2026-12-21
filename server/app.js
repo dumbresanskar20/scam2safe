@@ -5,7 +5,7 @@ import authRouter from "./routes/auth.js";
 const app = express();
 
 app.use(cors({
-  origin: ["http://localhost:5173", "https://scam2safe.com"],
+  origin: ["http://localhost:5173", "https://scam2safe-sd.vercel.app"],
   credentials: true
 }));
 

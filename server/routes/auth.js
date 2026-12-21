@@ -516,7 +516,8 @@ router.post("/forgot-password", async (req, res) => {
     user.resetPasswordExpires = Date.now() + 1000 * 60 * 15;
     await user.save();
 
-    const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${token}`;
+    const frontendUrl = (process.env.FRONTEND_URL || "https://scam2safe-sd.vercel.app").replace(/\/+$/, "");
+    const resetUrl = `${frontendUrl}/reset-password/${token}`;
     await transporter.sendMail({
       from: `"Visual Password Security" <${process.env.SMTP_USER}>`,
       to: email,

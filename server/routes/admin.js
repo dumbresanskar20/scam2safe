@@ -127,7 +127,8 @@ const transporter = nodemailer.createTransport({
         });
         await user.save();
 
-        const inviteUrl = `${process.env.FRONTEND_URL}/complete-invite/${rawToken}`;
+        const frontendUrl = (process.env.FRONTEND_URL || "https://scam2safe-sd.vercel.app").replace(/\/+$/, "");
+        const inviteUrl = `${frontendUrl}/complete-invite/${rawToken}`;
 
         await transporter.sendMail({
         from: `"Scam2Safe" <${process.env.SMTP_USER}>`,
@@ -186,7 +187,8 @@ const transporter = nodemailer.createTransport({
         user.inviteTokenExpires = new Date(Date.now() + 1000 * 60 * 60 * 48);
         await user.save();
 
-        const inviteUrl = `${process.env.FRONTEND_URL}/complete-invite/${rawToken}`;
+        const frontendUrl = (process.env.FRONTEND_URL || "https://scam2safe-sd.vercel.app").replace(/\/+$/, "");
+        const inviteUrl = `${frontendUrl}/complete-invite/${rawToken}`;
 
         await transporter.sendMail({
         from: `"Scam2Safe" <${process.env.SMTP_USER}>`,

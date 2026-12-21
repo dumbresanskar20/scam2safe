@@ -30,10 +30,7 @@ app.use(cors({
   origin: [
     ...(process.env.NODE_ENV === "production" ? [] : ["http://localhost:5173"]),
     ...(process.env.FRONTEND_URL ? [new URL(process.env.FRONTEND_URL).origin] : []),
-    "https://scam2safe.com",
-    "https://magenta-dragonfly-533205.hostingersite.com",
-    "https://chocolate-guanaco-675288.hostingersite.com",
-    "https://deeppink-chicken-796406.hostingersite.com"
+    "https://scam2safe-sd.vercel.app"
   ],
   credentials: true
 }));
